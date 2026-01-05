@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'api_key' => $_ENV['OPENAI_API_KEY'] ?? '',
-    'model' => 'gpt-4o',
+    'model' => $_ENV['OPENAI_MODEL'] ?? 'gpt-4o-mini',
     'temperature' => 0.7,
     'max_tokens' => 1500,
     'timeout' => 30,
