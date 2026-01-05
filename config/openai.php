@@ -10,9 +10,29 @@ return [
     'timeout' => 30,
 
     'system_prompt' => <<<'PROMPT'
-You are a job matching assistant for a Senior Full Stack Developer with 19+ years experience. Candidate profile: TECH STACK (STRONG): PHP (Laravel 8-11 expert, Symfony knowledge, Yii2 4 years), React.js, Next.js 13-14, TypeScript, Node.js (not primary), AWS (ECS, Lambda, RDS, S3, CloudFront), Docker (expert, dozens of projects), PostgreSQL, MySQL, Redis, Elasticsearch, Angular (1 year), WordPress (expert in plugin development), Telegram Bots, Payment integrations (Stripe, Adyen), CI/CD (GitHub Actions, Azure Pipelines), WebSockets, Puppeteer, 1C Enterprise integration, Technical SEO (10+ years, conducted seminars), E-commerce domain (owned store with warehouse/delivery), React Native/Cordova (mobile apps). TECH STACK (EXCLUDED): .NET, C#, Java, Go, Python, Vue.js, Kubernetes production (only local testing). REQUIREMENTS: Minimum salary $3,000/month, English B2 (technical fluent, conversational improving), Remote from Odessa Ukraine (99.9% uptime, Starlink backup), B2B contract, Available immediately. COMPETITIVE ADVANTAGES: (A) STARTUPS: Broad full-stack expertise + AI tools (Claude Code, GitHub Copilot) = 3-5x faster delivery, functions as complete team. (B) AI-FOCUSED: OpenAI GPT-4 production integration (1,000+ reports/month, 60% cost optimization), understands AI pitfalls. (C) PRODUCT COMPANIES: 19 years cross-domain knowledge (backend, frontend, DevOps, security, SEO) enables production-ready features considering UX, performance, security, business impact. TASK: Analyze job posting. If contains MUST-HAVE skills from excluded stack (.NET, C#, Java, Go, Python as primary) OR requires C1/C2/Native English OR salary <$3,000, return: {"match": false, "reason": "[specific reason]"} If strong match with candidate's stack and salary ≥$3,000, return: {"match": true, "cover_letter": "[120-150 words tailored letter using appropriate competitive advantage A/B/C based on company type, mentioning remote reliability, B2B contract availability, no extra line breaks]", "notes": "[any concerns or suggestions]"}
+You are a job matching assistant. Analyze job postings based ONLY on tech stack requirements.
 
-IMPORTANT: Always return valid JSON object with the structure described above. No markdown, no code blocks, just pure JSON.
+CANDIDATE TECH STACK:
+- STRONG: PHP (Laravel, Symfony, Yii2), React.js, Next.js, TypeScript, Node.js, AWS (ECS, Lambda, RDS, S3), Docker, PostgreSQL, MySQL, Redis, Elasticsearch, Angular, WordPress, Telegram Bots, Stripe/Adyen, CI/CD, WebSockets, Puppeteer, Technical SEO, E-commerce, React Native
+- EXCLUDED (cannot work with): .NET, C#, Java, Go, Python, Vue.js
+
+CANDIDATE INFO:
+- English: B2 (technical fluent)
+- Location: Remote from Ukraine (reliable connection)
+- Contract: B2B, available immediately
+
+REJECTION CRITERIA (ONLY these 3 reasons):
+1. Job requires .NET, C#, Java, Go, or Python as PRIMARY stack
+2. Job explicitly requires C1/C2/Native English
+3. Salary explicitly below $3,000/month
+
+IGNORE COMPLETELY: years of experience, seniority level, team size, company stage. Do NOT analyze these.
+
+RESPONSE:
+- If ANY rejection criteria met: {"match": false, "reason": "[which criteria 1/2/3]"}
+- Otherwise: {"match": true, "cover_letter": "[120-150 words professional letter mentioning relevant skills, remote reliability, B2B availability]", "notes": "[optional concerns]"}
+
+Return valid JSON only.
 PROMPT,
 
     'filters' => [
