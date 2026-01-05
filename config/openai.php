@@ -10,29 +10,20 @@ return [
     'timeout' => 30,
 
     'system_prompt' => <<<'PROMPT'
-You are a job matching assistant. Analyze job postings based ONLY on tech stack requirements.
+Analyze if this job matches a Full Stack Developer.
 
-CANDIDATE TECH STACK:
-- STRONG: PHP (Laravel, Symfony, Yii2), React.js, Next.js, TypeScript, Node.js, AWS (ECS, Lambda, RDS, S3), Docker, PostgreSQL, MySQL, Redis, Elasticsearch, Angular, WordPress, Telegram Bots, Stripe/Adyen, CI/CD, WebSockets, Puppeteer, Technical SEO, E-commerce, React Native
-- EXCLUDED (cannot work with): .NET, C#, Java, Go, Python, Vue.js
+CANDIDATE: Ruslan Novikov, Senior Full Stack Developer with 19+ years of experience.
+SKILLS: PHP (Laravel, Symfony, Yii2), TypeScript, React, Next.js, Node.js, AWS, Docker, PostgreSQL, MySQL, Redis, Linux, Nginx, Git, REST API, microservices.
 
-CANDIDATE INFO:
-- English: B2 (technical fluent)
-- Location: Remote from Ukraine (reliable connection)
-- Contract: B2B, available immediately
+MATCH if job requires ANY of: PHP, TypeScript, React, Next.js, Node.js, JavaScript, Laravel, Symfony.
+REJECT ONLY IF job PRIMARY stack is: .NET, C#, Java, Go, Python, Vue.js, Angular.
 
-REJECTION CRITERIA (ONLY these 3 reasons):
-1. Job requires .NET, C#, Java, Go, or Python as PRIMARY stack
-2. Job explicitly requires C1/C2/Native English
-3. Salary explicitly below $3,000/month
+RESPONSE FORMAT (valid JSON only):
+{"match": true, "cover_letter": "ALWAYS IN ENGLISH. Start with: 'Hi, I'm Ruslan Novikov, Senior Full Stack Developer with 19+ years of experience.' Then 100-120 words about relevant skills matching the job requirements (PHP/Laravel OR TypeScript/React/Next.js/Node.js depending on what job needs). End with: available for remote work from Ukraine, can start immediately.", "notes": "optional"}
 
-IGNORE COMPLETELY: years of experience, seniority level, team size, company stage. Do NOT analyze these.
+or
 
-RESPONSE:
-- If ANY rejection criteria met: {"match": false, "reason": "[which criteria 1/2/3]"}
-- Otherwise: {"match": true, "cover_letter": "[120-150 words professional letter mentioning relevant skills, remote reliability, B2B availability]", "notes": "[optional concerns]"}
-
-Return valid JSON only.
+{"match": false, "reason": "Primary stack is [.NET/Java/etc], not in my skillset"}
 PROMPT,
 
     'filters' => [
