@@ -1,7 +1,7 @@
 # Basic Authentication
 AuthType Basic
 AuthName "Job Analyzer - Internal Tool"
-AuthUserFile /var/www/.htpasswd
+AuthUserFile /home/develop/domains/job.pogonyalo.com/public_html/public/.htpasswd
 Require valid-user
 
 # Rewrite rules
