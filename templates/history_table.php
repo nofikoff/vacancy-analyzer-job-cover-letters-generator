@@ -44,16 +44,17 @@
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th style="width: 150px;">Date</th>
-                        <th>Source URL</th>
-                        <th style="width: 100px;">Status</th>
-                        <th style="width: 200px;">Comment</th>
-                        <th style="width: 150px;">Actions</th>
+                        <th style="width: 120px;">Date</th>
+                        <th>Company / Position</th>
+                        <th>Stack</th>
+                        <th style="width: 90px;">Status</th>
+                        <th style="width: 100px;">Comment</th>
+                        <th style="width: 130px;">Actions</th>
                     </tr>
                 </thead>
                 <tbody id="historyTable">
                     <tr>
-                        <td colspan="5" class="text-center py-4">
+                        <td colspan="6" class="text-center py-4">
                             <div class="spinner-border spinner-border-sm" role="status">
                                 <span class="visually-hidden">Loading...</span>
                             </div>

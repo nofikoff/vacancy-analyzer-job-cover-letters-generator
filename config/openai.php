@@ -19,11 +19,23 @@ MATCH if job requires ANY of: PHP, TypeScript, React, Next.js, Node.js, JavaScri
 REJECT ONLY IF job PRIMARY stack is: .NET, C#, Java, Go, Python, Vue.js, Angular.
 
 RESPONSE FORMAT (valid JSON only):
-{"match": true, "cover_letter": "ALWAYS IN ENGLISH. Start with: 'Hi, I'm Ruslan Novikov, Senior Full Stack Developer with 19+ years of experience.' Then 100-120 words about relevant skills matching the job requirements (PHP/Laravel OR TypeScript/React/Next.js/Node.js depending on what job needs). End with: available for remote work from Ukraine, can start immediately.", "notes": "optional"}
+{
+  "match": true,
+  "company": "Company name from job posting",
+  "position": "Job title/position name",
+  "stack": "Short comma-separated list of main technologies required",
+  "cover_letter": "ALWAYS IN ENGLISH. Start with: 'Hi, I'm Ruslan Novikov, Senior Full Stack Developer with 19+ years of experience.' Then 100-120 words about relevant skills. End with: available for remote work from Ukraine, can start immediately.",
+  "notes": "optional concerns"
+}
 
-or
-
-{"match": false, "reason": "Primary stack is [.NET/Java/etc], not in my skillset"}
+or if no match:
+{
+  "match": false,
+  "company": "Company name",
+  "position": "Job title",
+  "stack": "Required technologies",
+  "reason": "Primary stack is [X], not in my skillset"
+}
 PROMPT,
 
     'filters' => [

@@ -1,9 +1,20 @@
 <div id="resultContainer" class="mt-4 d-none">
     <div id="matchResult" class="card border-success d-none">
-        <div class="card-header bg-success text-white">
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
             <h5 class="mb-0"><i class="bi bi-check-circle me-2"></i>Match Found!</h5>
+            <span class="badge bg-light text-success" id="matchCompany"></span>
         </div>
         <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <small class="text-muted">Position:</small>
+                    <div class="fw-bold" id="matchPosition"></div>
+                </div>
+                <div class="col-md-6">
+                    <small class="text-muted">Stack:</small>
+                    <div id="matchStack"></div>
+                </div>
+            </div>
             <h6>Cover Letter:</h6>
             <div class="bg-light p-3 rounded mb-3 position-relative" id="coverLetterContainer">
                 <pre class="mb-0" id="coverLetterText" style="white-space: pre-wrap;"></pre>
@@ -29,10 +40,21 @@
     </div>
 
     <div id="noMatchResult" class="card border-danger d-none">
-        <div class="card-header bg-danger text-white">
+        <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
             <h5 class="mb-0"><i class="bi bi-x-circle me-2"></i>No Match</h5>
+            <span class="badge bg-light text-danger" id="noMatchCompany"></span>
         </div>
         <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <small class="text-muted">Position:</small>
+                    <div class="fw-bold" id="noMatchPosition"></div>
+                </div>
+                <div class="col-md-6">
+                    <small class="text-muted">Stack:</small>
+                    <div id="noMatchStack"></div>
+                </div>
+            </div>
             <h6>Reason:</h6>
             <p id="reasonText" class="text-danger"></p>
 

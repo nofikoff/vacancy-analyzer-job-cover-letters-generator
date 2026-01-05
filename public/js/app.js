@@ -159,6 +159,9 @@ function showResult(vacancy) {
     const aiResponse = vacancy.ai_response || {};
 
     if (vacancy.status === 'match') {
+        document.getElementById('matchCompany').textContent = aiResponse.company || '';
+        document.getElementById('matchPosition').textContent = aiResponse.position || '';
+        document.getElementById('matchStack').innerHTML = formatStack(aiResponse.stack);
         document.getElementById('coverLetterText').textContent = aiResponse.cover_letter || '';
 
         const notesSection = document.getElementById('notesSection');
@@ -172,6 +175,9 @@ function showResult(vacancy) {
         matchResult.querySelector('.btn-add-comment').dataset.id = vacancy.id;
         matchResult.classList.remove('d-none');
     } else if (vacancy.status === 'no_match') {
+        document.getElementById('noMatchCompany').textContent = aiResponse.company || '';
+        document.getElementById('noMatchPosition').textContent = aiResponse.position || '';
+        document.getElementById('noMatchStack').innerHTML = formatStack(aiResponse.stack);
         document.getElementById('reasonText').textContent = aiResponse.reason || 'No reason provided';
         noMatchResult.querySelector('.btn-add-comment').dataset.id = vacancy.id;
         noMatchResult.classList.remove('d-none');
@@ -182,6 +188,13 @@ function showResult(vacancy) {
 
     container.classList.remove('d-none');
     container.scrollIntoView({ behavior: 'smooth' });
+}
+
+function formatStack(stack) {
+    if (!stack) return '';
+    return stack.split(',').map(s =>
+        `<span class="badge bg-secondary me-1">${escapeHtml(s.trim())}</span>`
+    ).join('');
 }
 
 function hideResults() {
@@ -245,26 +258,31 @@ function initHistoryPage() {
 
     function renderTable(vacancies) {
         if (vacancies.length === 0) {
-            historyTable.innerHTML = `<tr><td colspan="5" class="text-center py-4">No vacancies found</td></tr>`;
+            historyTable.innerHTML = `<tr><td colspan="6" class="text-center py-4">No vacancies found</td></tr>`;
             return;
         }
 
-        historyTable.innerHTML = vacancies.map(v => `
+        historyTable.innerHTML = vacancies.map(v => {
+            const ai = v.ai_response || {};
+            return `
             <tr>
                 <td>${formatDate(v.created_at)}</td>
-                <td class="url-cell">
-                    <a href="${escapeHtml(v.source_url)}" target="_blank" title="${escapeHtml(v.source_url)}">
-                        ${escapeHtml(truncateUrl(v.source_url))}
-                    </a>
+                <td>
+                    <strong>${escapeHtml(ai.company || '—')}</strong><br>
+                    <small class="text-muted">${escapeHtml(ai.position || '')}</small>
                 </td>
+                <td class="stack-cell">${formatStackSmall(ai.stack)}</td>
                 <td>
                     <span class="badge badge-${v.status.replace('_', '-')}">${formatStatus(v.status)}</span>
                 </td>
                 <td class="comment-cell" onclick="openCommentModal(${v.id}, '${escapeHtml(v.user_comment || '')}')" title="${escapeHtml(v.user_comment || 'Click to add comment')}">
-                    ${v.user_comment ? escapeHtml(v.user_comment) : '<span class="text-muted">Add comment...</span>'}
+                    ${v.user_comment ? escapeHtml(v.user_comment) : '<span class="text-muted">...</span>'}
                 </td>
                 <td>
                     <div class="btn-group btn-group-sm">
+                        <a href="${escapeHtml(v.source_url)}" target="_blank" class="btn btn-outline-secondary" title="Open URL">
+                            <i class="bi bi-link-45deg"></i>
+                        </a>
                         <button class="btn btn-outline-primary" onclick="showDetails(${v.id})" title="View Details">
                             <i class="bi bi-eye"></i>
                         </button>
@@ -274,7 +292,14 @@ function initHistoryPage() {
                     </div>
                 </td>
             </tr>
-        `).join('');
+        `}).join('');
+    }
+
+    function formatStackSmall(stack) {
+        if (!stack) return '';
+        return stack.split(',').slice(0, 3).map(s =>
+            `<span class="badge bg-light text-dark me-1">${escapeHtml(s.trim())}</span>`
+        ).join('');
     }
 
     function renderPagination(pagination) {
@@ -394,9 +419,23 @@ window.showDetails = async function(id) {
 
         if (data.success && data.data) {
             const v = data.data;
-            const aiResponse = v.ai_response || {};
+            const ai = v.ai_response || {};
 
             const content = `
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <small class="text-muted">Company</small>
+                        <div class="fw-bold fs-5">${escapeHtml(ai.company || '—')}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <small class="text-muted">Position</small>
+                        <div class="fw-bold">${escapeHtml(ai.position || '—')}</div>
+                    </div>
+                </div>
+                <div class="details-section">
+                    <h6>Stack</h6>
+                    <div>${formatStack(ai.stack) || '—'}</div>
+                </div>
                 <div class="details-section">
                     <h6>Source URL</h6>
                     <a href="${escapeHtml(v.source_url)}" target="_blank">${escapeHtml(v.source_url)}</a>
@@ -405,28 +444,24 @@ window.showDetails = async function(id) {
                     <h6>Status</h6>
                     <span class="badge badge-${v.status.replace('_', '-')}">${formatStatus(v.status)}</span>
                 </div>
-                <div class="details-section">
-                    <h6>Job Description</h6>
-                    <div class="job-description-preview">${escapeHtml(v.job_description)}</div>
-                </div>
                 ${v.status === 'match' ? `
                     <div class="details-section">
                         <h6>Cover Letter</h6>
                         <div class="bg-light p-3 rounded">
-                            <pre style="white-space: pre-wrap; margin: 0;">${escapeHtml(aiResponse.cover_letter || '')}</pre>
+                            <pre style="white-space: pre-wrap; margin: 0;">${escapeHtml(ai.cover_letter || '')}</pre>
                         </div>
                     </div>
                 ` : ''}
-                ${v.status === 'no_match' && aiResponse.reason ? `
+                ${v.status === 'no_match' && ai.reason ? `
                     <div class="details-section">
                         <h6>Reason</h6>
-                        <p class="text-danger">${escapeHtml(aiResponse.reason)}</p>
+                        <p class="text-danger">${escapeHtml(ai.reason)}</p>
                     </div>
                 ` : ''}
-                ${aiResponse.notes ? `
+                ${ai.notes ? `
                     <div class="details-section">
                         <h6>Notes</h6>
-                        <p class="text-muted">${escapeHtml(aiResponse.notes)}</p>
+                        <p class="text-muted">${escapeHtml(ai.notes)}</p>
                     </div>
                 ` : ''}
                 ${v.user_comment ? `
@@ -436,10 +471,12 @@ window.showDetails = async function(id) {
                     </div>
                 ` : ''}
                 <div class="details-section">
-                    <h6>Timestamps</h6>
+                    <h6>Job Description</h6>
+                    <div class="job-description-preview">${escapeHtml(v.job_description)}</div>
+                </div>
+                <div class="details-section">
                     <small class="text-muted">
-                        Created: ${formatDate(v.created_at)}<br>
-                        Updated: ${formatDate(v.updated_at)}
+                        Created: ${formatDate(v.created_at)} | Updated: ${formatDate(v.updated_at)}
                     </small>
                 </div>
             `;

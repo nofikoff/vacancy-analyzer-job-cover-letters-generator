@@ -110,6 +110,18 @@ class JobAnalyzerTest extends TestCase
         $this->assertEquals('Notes', $parsed['notes']);
     }
 
+    public function testParseResponseWithCompanyPositionStack(): void
+    {
+        $response = '{"match": true, "company": "Teramind", "position": "Full Stack Developer", "stack": "React, Node.js, TypeScript", "cover_letter": "Test letter", "notes": "Good fit"}';
+        $parsed = $this->analyzer->parseResponse($response);
+
+        $this->assertTrue($parsed['match']);
+        $this->assertEquals('Teramind', $parsed['company']);
+        $this->assertEquals('Full Stack Developer', $parsed['position']);
+        $this->assertEquals('React, Node.js, TypeScript', $parsed['stack']);
+        $this->assertEquals('Test letter', $parsed['cover_letter']);
+    }
+
     public function testParseResponseWithJsonInCodeBlock(): void
     {
         $response = "```json\n{\"match\": false, \"reason\": \"Test reason\"}\n```";

@@ -140,6 +140,9 @@ class JobAnalyzer
 
         return [
             'match' => (bool)$data['match'],
+            'company' => $data['company'] ?? null,
+            'position' => $data['position'] ?? null,
+            'stack' => $data['stack'] ?? null,
             'cover_letter' => $data['cover_letter'] ?? null,
             'reason' => $data['reason'] ?? null,
             'notes' => $data['notes'] ?? null,
