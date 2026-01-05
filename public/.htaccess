@@ -1,0 +1,10 @@
+# Basic Authentication
+AuthType Basic
+AuthName "Job Analyzer - Internal Tool"
+AuthUserFile /var/www/.htpasswd
+Require valid-user
+
+# Rewrite rules
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
