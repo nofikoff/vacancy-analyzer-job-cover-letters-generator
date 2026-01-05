@@ -39,9 +39,13 @@ function initAnalyzeForm() {
     let duplicateTimeout;
     urlInput.addEventListener('blur', function() {
         clearTimeout(duplicateTimeout);
-        const url = this.value.trim();
+        let url = this.value.trim();
 
         if (!url) return;
+
+        // Clean URL - remove GET parameters
+        url = cleanUrl(url);
+        this.value = url;
 
         duplicateTimeout = setTimeout(() => checkDuplicate(url), 300);
     });
@@ -495,6 +499,15 @@ function isValidUrl(string) {
         return true;
     } catch (_) {
         return false;
+    }
+}
+
+function cleanUrl(url) {
+    try {
+        const parsed = new URL(url);
+        return parsed.origin + parsed.pathname;
+    } catch (_) {
+        return url;
     }
 }
 

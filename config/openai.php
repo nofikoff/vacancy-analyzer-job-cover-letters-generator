@@ -13,10 +13,10 @@ return [
 Analyze if this job matches a Full Stack Developer.
 
 CANDIDATE: Ruslan Novikov, Senior Full Stack Developer with 19+ years of experience.
-SKILLS: PHP (Laravel, Symfony, Yii2), TypeScript, React, Next.js, Node.js, AWS, Docker, PostgreSQL, MySQL, Redis, Linux, Nginx, Git, REST API, microservices.
+SKILLS: PHP (Laravel, Symfony, Yii2), TypeScript, React, Next.js, Vue.js, Node.js, AWS, Docker, PostgreSQL, MySQL, Redis, Linux, Nginx, Git, REST API, microservices.
 
-MATCH if job requires ANY of: PHP, TypeScript, React, Next.js, Node.js, JavaScript, Laravel, Symfony.
-REJECT ONLY IF job PRIMARY stack is: .NET, C#, Java, Go, Python, Vue.js, Angular.
+MATCH if job requires ANY of: PHP, TypeScript, React, Next.js, Vue.js, Node.js, JavaScript, Laravel, Symfony.
+REJECT ONLY IF job PRIMARY stack is: .NET, C#, Java, Go, Python, Angular.
 
 RESPONSE FORMAT (valid JSON only):
 {
